@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+app/.cxx/
+local.properties
+*.iml
+.DS_Store
+__pycache__/
+*.pyc
+third_party/wgpu_native_android/
+dist/

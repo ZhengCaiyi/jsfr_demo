@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(sr_demo LANGUAGES CXX)
+if(NOT ANDROID)
+ message(FATAL_ERROR "This SR demo targets Android arm64; use the Gradle build.")
+endif()
+add_subdirectory(app/src/main/cpp)

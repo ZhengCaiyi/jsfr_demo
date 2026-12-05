@@ -1,0 +1,35 @@
+{
+  "source": "PhotonCamera local MGC exports",
+  "models": [
+    {
+      "name": "short",
+      "source": "mgc_ae/short_scene_exposure.tflite",
+      "sha256": "f724390bd7721d60a8365007f094dfe111a024cb7a9467c8bf2c6fcb58f909bc",
+      "bytes": 62272,
+      "operators": 80
+    },
+    {
+      "name": "long",
+      "source": "mgc_ae/long_scene_exposure.tflite",
+      "sha256": "a78f3c2f11a250dac9eaaf232a1ea8cf1e71e5114a4a4e63db6c92a7feebbdeb",
+      "bytes": 61264,
+      "operators": 78
+    },
+    {
+      "name": "portrait",
+      "source": "mgc_ae/portrait_scene_exposure.tflite",
+      "sha256": "1bc39e46de206f83c8b1b1c24cb92f3bba92a0f8498a96c0d7a7abe8fdbdef64",
+      "bytes": 62272,
+      "operators": 80
+    },
+    {
+      "name": "hdrnet",
+      "source": "mgc_hdrnet/hdrnet_coefficients.tflite",
+      "sha256": "4935b12adb5406e67d62cc73cae3dc7d9931b35f2b4290d3eb8f517bdfcb3e71",
+      "bytes": 1651976,
+      "operators": 15
+    }
+  ],
+  "weightSha256": "cd3449cc11894545af6022bc73d9a2b8be0af2c6f06bbc1bd0213317ffabd9f0",
+  "weightFloats": 478665
+}

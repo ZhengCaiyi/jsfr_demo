@@ -1,0 +1,4 @@
+-keep class com.example.rawsoftwareisp.NativeBridge { *; }
+-keep class com.example.rawsoftwareisp.NativeBridge$Result { *; }
+-keep interface com.example.rawsoftwareisp.NativeBridge$Progress { *; }
+-keepclassmembers class * implements com.example.rawsoftwareisp.NativeBridge$Progress { public void onProgress(int); }

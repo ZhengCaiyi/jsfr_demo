@@ -1,0 +1,10 @@
+JSFR Classic and Fast K14 experimental reconstruction
+Upstream author: y-g-jiang
+https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best
+Fast K14 source: official jsr-v19.2.1 release executor/weights. Classic source identities are recorded in jsfr/classic_provenance.json.
+Frozen WGSL computation graph adapted for Android by this project.
+This demo uses the reused general global subpixel translation aligner and zero dark-noise conditioning; it is not the full upstream desktop pipeline.
+No root JSFR algorithm/weights redistribution license was found in the inspected upstream checkout. Distribution authorization is unresolved; retained for internal evaluation.
+
+wgpu-native runtime v29.0.1.1: https://github.com/gfx-rs/wgpu-native
+MIT / Apache-2.0 license texts are included in ../wgpu-native/.

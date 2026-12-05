@@ -1,0 +1,20 @@
+{
+  "sourceApkSha256": "c07626625baa47e6201a475126cadd594517d36461397b45ee64045044933259",
+  "runtimeZipSha256": "abd2eed1de1880b62810b981345ee5e0161d5b51005314f4ae181fb0d1a868a6",
+  "shaderSha256": "51d8061f5f4e2787805eb90e45f8117247d70a3aba9dbc97b4766f3723ce66e8",
+  "sourceTablesSha256": "4fd75bfd9dd379d6ba787442b5f882ea50f21231b066ba7d6a454d829dea5738",
+  "frozenTablesSha256": "6a73be55c902c424521abcdfefaea090dea9d109f51dfcc6f13777841f912583",
+  "nSVKnots": [
+    -256,
+    -171,
+    -85,
+    0,
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536
+  ],
+  "domain": "Classic base reconstruction only; reused global subpixel translation alignment, no JCam advanced motion/TCA pipeline"
+}

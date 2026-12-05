@@ -1,0 +1,101 @@
+#version 450
+// GCam-only extraction from the original general GPU renderer.
+layout(local_size_x=16,local_size_y=16) in;
+layout(set=0,binding=1,std430) readonly buffer CameraCache {uint cameraCache[];};
+layout(set=0,binding=5,std430) readonly buffer Tone {float tone[];};
+layout(set=0,binding=6,std430) writeonly buffer Output {uint outputPixels[];};
+layout(set = 0, binding = 2, std140) uniform RawParameters {
+    uint width;
+    uint height;
+    float blackLevel;
+    float whiteLevel;
+    float blackLevel00;
+    float blackLevel01;
+    float blackLevel10;
+    float blackLevel11;
+    uint cfaPattern;
+    uint reserved0;
+    float whiteBalanceR;
+    float whiteBalanceGEven;
+    float whiteBalanceGOdd;
+    float whiteBalanceB;
+    float displayGain;
+    uint colorCorrectionMatrixAvailable;
+    float colorCorrectionM00;
+    float colorCorrectionM01;
+    float colorCorrectionM02;
+    float colorCorrectionM10;
+    float colorCorrectionM11;
+    float colorCorrectionM12;
+    float colorCorrectionM20;
+    float colorCorrectionM21;
+    float colorCorrectionM22;
+    uint lensWidth; uint lensHeight; uint padding;
+    vec4 gamma[32];
+} pc;
+
+
+layout(set=0,binding=7,std430) readonly buffer LensMap {float lens[];};
+float lensAt(int channel,vec2 uv){
+ if(pc.lensWidth<2u||pc.lensHeight<2u)return 1.;
+ vec2 p=clamp(uv,vec2(0),vec2(1))*vec2(pc.lensWidth-1u,pc.lensHeight-1u);ivec2 a=ivec2(p);vec2 t=fract(p);
+ ivec2 b=min(a+ivec2(1),ivec2(pc.lensWidth,pc.lensHeight)-1);
+ return mix(mix(lens[(uint(a.y)*pc.lensWidth+uint(a.x))*4u+uint(channel)],lens[(uint(a.y)*pc.lensWidth+uint(b.x))*4u+uint(channel)],t.x),mix(lens[(uint(b.y)*pc.lensWidth+uint(a.x))*4u+uint(channel)],lens[(uint(b.y)*pc.lensWidth+uint(b.x))*4u+uint(channel)],t.x),t.y);
+}
+
+float outputDitherNoise(ivec2 p) {
+    return fract(52.9829189 * fract(0.06711056 * float(p.x) + 0.00583715 * float(p.y)));
+}
+
+vec3 applyOutputDither(vec3 rgb, ivec2 p) {
+    rgb = clamp(rgb, vec3(0.0), vec3(1.0));
+    float luma = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+    float visibleSmoothTone = smoothstep(0.18, 0.92, luma) * (1.0 - smoothstep(0.985, 1.0, luma));
+    float noise = outputDitherNoise(p) - 0.5;
+    float amplitude = (0.35 + 0.45 * visibleSmoothTone) / 255.0;
+    return clamp(rgb + vec3(noise * amplitude), vec3(0.0), vec3(1.0));
+}
+
+// Google MGC/HDRNet cell-major gain curves live after RAW/confidence.
+// This branch owns its exposure and profile response; no Photon exposure plan.
+float googleMgcStandardGamma(float value) {
+    float position = pow(clamp(value, 0.0, 1.0), 0.45454543828964233) * 32.0;
+    int segment = min(int(position), 31);
+    float t = position - float(segment);
+    vec4 coefficients = pc.gamma[segment];
+    return coefficients.x + t * (coefficients.y + t * (coefficients.z + t * coefficients.w));
+}
+
+float googleMgcCurveValue(uint base, uint points, ivec2 cell, float position) {
+    cell = clamp(cell, ivec2(0), ivec2(63, 47));
+    uint index = uint(clamp(floor(position), 0.0, float(points - 1u)));
+    uint nextIndex = min(index + 1u, points - 1u);
+    uint start = base + 4u + (uint(cell.y) * 64u + uint(cell.x)) * points;
+    return mix(tone[start + index], tone[start + nextIndex], fract(position));
+}
+float googleMgcGainAt(ivec2 p, vec3 color) {
+    uint base=0u;
+    uint points = uint(tone[base]);
+    float inputScale = tone[base+1u];
+    float intensity = dot(color, vec3(0.1495, 0.2935, 0.057)) +
+        min(color.r, min(color.g, color.b)) * 0.125 + max(color.r, max(color.g, color.b)) * 0.375;
+    float position = clamp(intensity * inputScale * float(points), 0.0, float(points - 1u));
+    vec2 spatial = (vec2(p) + vec2(0.5)) / vec2(pc.width, pc.height) * vec2(64.0, 48.0) - vec2(0.5);
+    ivec2 lo = ivec2(floor(spatial));
+    vec2 t = fract(spatial);
+    return mix(mix(googleMgcCurveValue(base, points, lo, position),
+                   googleMgcCurveValue(base, points, lo + ivec2(1, 0), position), t.x),
+               mix(googleMgcCurveValue(base, points, lo + ivec2(0, 1), position),
+                   googleMgcCurveValue(base, points, lo + ivec2(1, 1), position), t.x), t.y);
+}
+
+
+void main(){
+ ivec2 p=ivec2(gl_GlobalInvocationID.xy);if(p.x>=int(pc.width)||p.y>=int(pc.height))return;
+ uint i=uint(p.y)*pc.width+uint(p.x);vec2 rg=unpackHalf2x16(cameraCache[2u*i]);vec2 ba=unpackHalf2x16(cameraCache[2u*i+1u]);vec3 rgb=vec3(rg,ba.x);
+ rgb*=clamp(vec3(pc.whiteBalanceR,.5*(pc.whiteBalanceGEven+pc.whiteBalanceGOdd),pc.whiteBalanceB),.1,8.);
+ rgb=max(vec3(dot(rgb,vec3(pc.colorCorrectionM00,pc.colorCorrectionM01,pc.colorCorrectionM02)),dot(rgb,vec3(pc.colorCorrectionM10,pc.colorCorrectionM11,pc.colorCorrectionM12)),dot(rgb,vec3(pc.colorCorrectionM20,pc.colorCorrectionM21,pc.colorCorrectionM22))),vec3(0));
+ rgb*=googleMgcGainAt(p,rgb);
+ rgb=applyOutputDither(vec3(googleMgcStandardGamma(rgb.r),googleMgcStandardGamma(rgb.g),googleMgcStandardGamma(rgb.b)),p);
+ uvec3 q=uvec3(round(clamp(rgb,vec3(0),vec3(1))*255.));outputPixels[i]=0xff000000u|(q.r<<16u)|(q.g<<8u)|q.b;
+}

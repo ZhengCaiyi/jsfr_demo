@@ -1,0 +1,41 @@
+{
+  "native": 256,
+  "buffers": 213,
+  "pipelines": 23,
+  "stages": 71,
+  "allocated_bytes": 605190936,
+  "graph_sha256": "a8486d5b645e5a33627477fb35ad64853ede94385baa1def9f8fe61949a0f120",
+  "dynamic": {
+    "frames": 210,
+    "flow": 209,
+    "shift": 211,
+    "guide_shift": 212,
+    "parameters": 208,
+    "output": 200
+  },
+  "black_std": 0.0,
+  "convolution_tile": {
+    "workgroup": [
+      16,
+      16
+    ],
+    "cout_per_thread": 2,
+    "spatial_per_thread": 4,
+    "k_slice": 12
+  },
+  "gather_workgroup": 8,
+  "named_buffers": {
+    "network.feature": 87,
+    "network.legacy": 88,
+    "network.amplitude": 89,
+    "network.reliability": 90,
+    "network.evidence": 143,
+    "network.output": 200,
+    "frontend.stats": 201,
+    "frontend.temp": 202,
+    "frontend.guide": 205,
+    "frontend.tensor": 206,
+    "frontend.cov": 207
+  },
+  "limitations": "Camera dark-noise conditioning is zero; reused global subpixel translation alignment, Fast maximum 16 RAW pixels with 32-pixel tile halo. Experimental, not upstream whole-system equivalence."
+}

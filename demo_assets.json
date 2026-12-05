@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "assets": {
+    "google_mgc_original/models.json": "f877477fa7c753f9ce5fa5b2e77fb7aa602d75913d4a0703a822c8ca748b145d",
+    "google_mgc_original/weights.bin": "cd3449cc11894545af6022bc73d9a2b8be0af2c6f06bbc1bd0213317ffabd9f0",
+    "gpu/PROVENANCE.md": "ede238163459e5e61813466d84df2f881798e8a9463a8004869b4ca9814fee47",
+    "gpu/gcam_finish.comp": "25405c5c83d983bfd67fa42e2f781551f93aef83f58851cff1227e90a575fe22",
+    "gpu/gcam_finish.comp.spv": "9f7570962e57c1362b9afee38621c4ddc94ab3c8d1df07cdc680d0ddcf840949",
+    "gpu/raw_joint.comp": "d70cad07e6a7ae012f6dbbe4e9543ab46aa48f293b4ce13fef785f20a0cfc6ee",
+    "gpu/raw_joint.comp.spv": "40ab6b17d05462e7f37201e098890492888e1578afeeaf1e3941a4b9a2680949",
+    "jsfr/classic.wgsl": "51d8061f5f4e2787805eb90e45f8117247d70a3aba9dbc97b4766f3723ce66e8",
+    "jsfr/classic_provenance.json": "c84bd0f5eaca595880d4a596824ed6322965f7b7018a0331ef948dd185afcfb6",
+    "jsfr/classic_tables.bin": "6a73be55c902c424521abcdfefaea090dea9d109f51dfcc6f13777841f912583",
+    "jsfr/fast_k14_256.bin": "a8486d5b645e5a33627477fb35ad64853ede94385baa1def9f8fe61949a0f120",
+    "jsfr/fast_k14_256.json": "0760d350e8cf13d5e1c4196fec3da58c798e377f712c4653347a8004a8f2a605",
+    "legal/gcam/APACHE-2.0.txt": "94b6248d362b1baaecb4e86e11718feacbcb06c1d3eeb572150b215152a9e1ef",
+    "legal/gcam/NOTICE.txt": "0dd4610feb50f1eeb64f163db627bb83ff1e7eed5db9818185ec95ccf8d70228",
+    "legal/jsfr/NOTICE.txt": "58369b9cfbc4d4c2b5a599d0c131f3f9d24398576a69156d67ed45a1d8f15f9e",
+    "legal/wgpu-native/LICENSE.APACHE": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+    "legal/wgpu-native/LICENSE.MIT": "c7fea58d1cfe49634cd92e54fc10a9d871f4b275321a4cd8c09e449122caaeb4"
+  },
+  "reconstruction_and_rendering_assets": [
+    "google_mgc_original/weights.bin",
+    "jsfr/fast_k14_256.bin",
+    "jsfr/classic_tables.bin",
+    "jsfr/classic.wgsl"
+  ],
+  "ui_resources": {
+    "drawable/ic_camera_switch.xml": "3330697f82812dc9a2af48bfb9131ac6d4df615197188a314d5eec2df7d0ef07",
+    "drawable/ic_launcher_background.xml": "9ee01371efc7b5b00e2127a3239c2071c98276b26528384c0e73708423d15c29",
+    "drawable/ic_launcher_foreground.xml": "721d81a8aa50ed4d97b9be3cba8b16b4ddacff6041e90bab955daa822f860a5d",
+    "drawable/ic_settings_gear.xml": "a19e85d442a77927c3e82f754cea79036b9e3856aa58183769765eaafa2ac4a8",
+    "drawable-nodpi/capture_check.png": "10eba15941a9a5c9f07df06bc469baaaf0bfe9d3af6f0e7b486be41de435ad09",
+    "drawable-nodpi/capture_ellipsis.png": "eb0ac293440637189622fee801aee28dfdca1cdb6e44d1b34481ab18af821a57",
+    "drawable-nodpi/capture_raw.png": "aebe61fea53cd1322b57f79a22cf93b86b59ed1840069f813d365efa983294f7",
+    "drawable-nodpi/capture_raw_off.png": "af8afa3f8ae9b42e024b461ca6c9819cea33a9855915211c951b913d84f5b8ab",
+    "drawable-nodpi/capture_rotate_ccw.png": "6140c33522586a63546fff23fd987146c608a28f877c16e226d6130c31cc4833",
+    "drawable-nodpi/capture_sun.png": "b8fcbafb11d067feb39cbdd590c55bc399aeff0969fa13a9b301094b2e5a8467",
+    "drawable-nodpi/capture_switch_camera.png": "3b3b40b762a1b176d0b964f94236f1208b0a08be7dab8de69e3d02d1aff301bd",
+    "drawable-nodpi/capture_thermometer.png": "99c2f51ffd1ac9d38c15d57538d657a8e262a7525782878a4ebbd2e16abd9426",
+    "drawable-nodpi/capture_timer.png": "b35f474cc82a237a736c5222ad7b95cfafa04504f0c84c371fab2d82579bf695",
+    "drawable-nodpi/capture_zap.png": "aeaef194087873d2f313a36622b8b357de810413255832c6e6f48dc169a3163d",
+    "drawable-nodpi/capture_zap_off.png": "c104feef885dbef71252cd460f3ac877d3e53ff26ceac712472de766d1fec13d",
+    "mipmap-anydpi-v26/ic_launcher.xml": "7a58fcb0d2abb99ddd96ff22441fc6dd2ed0c548c2081bfef5d073f09a16d887",
+    "mipmap-anydpi-v26/ic_launcher_round.xml": "7a58fcb0d2abb99ddd96ff22441fc6dd2ed0c548c2081bfef5d073f09a16d887",
+    "values/strings.xml": "34d6874b8cb46787a4ad87ad7df40624c2e97abeee7ea53cfa23901ee34d90fa",
+    "values/styles.xml": "1fbbf897e4517773da51907798f272f71b1b41747903b4f57f561f06711ed0de",
+    "values-night/styles.xml": "1fbbf897e4517773da51907798f272f71b1b41747903b4f57f561f06711ed0de"
+  },
+  "public_dependency_files": {
+    "gradle/wrapper/gradle-wrapper.jar": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+    "gradle/wrapper/gradle-wrapper.properties": "4d362f1a59d148ce6fde5d62d4bd975e1829a78b28d7a3a72a8cf2d92c90ecda"
+  }
+}
